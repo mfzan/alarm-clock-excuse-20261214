@@ -28,6 +28,11 @@ def main() -> int:
     if len(EXCUSE) > LIMIT:
         print(f"excuse is {len(EXCUSE)} chars, limit is {LIMIT}", file=sys.stderr)
         return 1
+    if not EXCUSE.endswith("."):
+        # The punchline needs its full stop; a trailing fragment would
+        # read like the clock got unplugged mid-sentence.
+        print("excuse must end with a full stop", file=sys.stderr)
+        return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
